@@ -1,0 +1,31 @@
+[ogolne]
+seed = 42
+analizowane_zbiory = ["breast_cancer_wisconsin", "dry_bean"]
+
+[podzial_danych]
+czesc_testowa = 0.2
+liczba_czesci_walidacji = 5
+
+[selekcja_cech]
+prog_korelacji = 0.9
+
+[selekcja_cech.liczby_cech]
+breast_cancer_wisconsin = [5, 10, 15]
+dry_bean = [3, 4, 6, 8]
+
+[mlp]
+liczba_neuronow = 100
+wspolczynnik_uczenia = 0.001
+liczba_epok = 200
+
+[random_forest]
+liczba_drzew = 100
+krok_drzew = 10
+maksymalna_glebokosc = "bez_limitu"
+liczba_cech_przy_podziale = "pierwiastek"
+
+[porownanie_parametrow]
+mlp_wspolczynnik_uczenia = [0.0001, 0.001, 0.01]
+mlp_liczba_neuronow = [10, 100, 300]
+rf_maksymalna_glebokosc = [3, 6, "bez_limitu"]
+rf_liczba_cech_przy_podziale = [1, "pierwiastek", "wszystkie"]

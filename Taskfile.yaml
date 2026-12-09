@@ -24,14 +24,23 @@ tasks:
     cmds:
       - uv sync
 
-  stat:
+  statystyczna:
     desc: Run the statistical analysis for both datasets
     deps: [require-uv]
     dir: src/analiza_statystyczna/
     cmds:
       - uv run python analiza-statystyczna.py
 
-  raport:
+  eksploracyjna:
+    desc: Run the exploratory analysis (MLP and Random Forest training) with settings from ustawienia.toml
+    deps: [require-uv]
+    dir: src/analiza_eksploracyjna/
+    env:
+      OMP_NUM_THREADS: "1"
+    cmds:
+      - uv run python src/analiza_eksploracyjna.py
+
+  raport-statystyczna:
     desc: Compile both Typst reports to PDF
     deps: [require-typst]
     dir: src/analiza_statystyczna/
@@ -39,18 +48,17 @@ tasks:
       - typst compile statystyczna-dry-bean.typ
       - typst compile statystyczna-breast-cancer.typ
 
-  check:
-    desc: Run pyright and ruff checks
-    deps: [require-uv]
+  raport-eksploracyjna:
+    desc: Compile both exploratory analysis Typst reports to PDF
+    deps: [require-typst]
+    dir: src/analiza_eksploracyjna/
     cmds:
-      - uv run pyright src/analiza_statystyczna/analiza-statystyczna.py
-      - uv run ruff check src/analiza_statystyczna/analiza-statystyczna.py
-      - uv run ruff format --check src/analiza_statystyczna/analiza-statystyczna.py
+      - typst compile eksploracyjna-breast-cancer.typ
+      - typst compile eksploracyjna-dry-bean.typ
 
-  update-flake:
-    desc: Update flake.lock (requires Nix)
-    preconditions:
-      - sh: command -v nix
-        msg: "Nix is not installed, this task is only for Nix users"
+  clean:
+    desc: Remove generated files (.venv, .direnv, __pycache__, output folders with results)
     cmds:
-      - nix flake update
+      - rm -rf .venv .direnv
+      - find src -type d -name __pycache__ -prune -exec rm -rf {} +
+      - find src -type d -name output -prune -exec rm -rf {} +

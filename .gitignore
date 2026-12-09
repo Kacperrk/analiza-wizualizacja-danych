@@ -3,5 +3,3 @@ __pycache__/
 *.py[cod]
 .direnv/
 output/
-src/analiza_statystyczna/statystyczna-breast-cancer.pdf
-src/analiza_statystyczna/statystyczna-dry-bean.pdf
